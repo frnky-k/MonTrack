@@ -72,7 +72,7 @@ lunch 25000        -> expense, category guessed from "lunch"
 ![Project Documentation](/documentation/Project_Documentation.png)
 ![Project Documentation](/documentation/window_telegram.png)
 ![Project Documentation](/documentation/montrack_bot.png)
-![Project Documentation](/documentation/Dashboard_update.png)
+![Project Documentation](/documentation/Dashboard.png)
 
 
 ## ⚠️Caution
