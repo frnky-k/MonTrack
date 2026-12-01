@@ -100,6 +100,7 @@ async def summary_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
             .filter(
                 Transactions.user_id == user_id,
                 Transactions.created_at.between(start_date, end_date),
+                Transactions.type == "Expense"
             )
             .all()
         )
@@ -110,7 +111,7 @@ async def summary_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         total = sum(e.amount for e in results)
         await message.reply_text(f"""All Time Expenses Summary💸 : \n
 {lines}\n
-Total Expenses 💰 = Rp.{total}
+Total Expenses 💰 = {format_currency(total, 'IDR', locale='id_ID')}
                                  """)
         session.close()
 
@@ -142,6 +143,7 @@ async def summary_monthly(update: Update, context: ContextTypes.DEFAULT_TYPE):
             .filter(
                 Transactions.user_id == user_id,
                 Transactions.created_at.between(first_day, last_day),
+                Transactions.type == "Expense"
             )
             .all()
         )
@@ -153,7 +155,7 @@ async def summary_monthly(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
         await message.reply_text(f"""{now.strftime("%B")} Expenses Summary💸 : \n
 {lines}\n
-Total Expenses 💰 = Rp.{total}
+Total Expenses 💰 = {format_currency(total, 'IDR', locale='id_ID')}
                                  """)
         session.close()
 

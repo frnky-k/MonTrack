@@ -3,12 +3,13 @@ import { type ReactNode } from 'react';
 import Buttons from './components/buttons';
 import Navbar from './components/nav';
 import About from './components/about';
-import { BrowserRouter, Route, Routes, Navigate } from 'react-router-dom';
-import { LuInstagram } from 'react-icons/lu';
-import { FaTelegram } from 'react-icons/fa6';
+import { BrowserRouter, Route, Routes, Navigate, Outlet } from 'react-router-dom';
+// import { LuInstagram } from 'react-icons/lu';
+// import { FaTelegram } from 'react-icons/fa6';
 import { LogOutIcon } from 'lucide-react';
 import { API_URL } from './lib/api';
 import AuthTelegram from './components/telegramlogin';
+import Footer from './components/footer';
 
 function Home() {
   const [TotalIncome, setTotalIncome] = useState<string | number | undefined>();
@@ -89,24 +90,7 @@ function Home() {
           <span>Logout</span>
         </button>
       </section>
-      
-      <footer>
-        <div className='h-0.5 w-full bg-[#f1f5f9] mt-20'></div>
-        <div className='flex items-center justify-center mt-5  flex-col'>
-          <div className="flex items-center gap-3">
-            <img src='/Logo.png' width={45} height={45} alt='logo'
-              className='rounded-xl' />
-            <h1 className='font-bold text-gray-950'>MonTrack</h1>
-          </div>
-          <p className='capitalize text-xs text-center p-5 text-[#6b6375]'>Simple Money Tracker synced via Telegram</p>
-          <div className="flex gap-5">
-            <LuInstagram />
-            <FaTelegram />
-          </div>
-          <p className='capitalize text-xs text-center p-5 text-[#6b6375]'>&copy; 2026 MonTrack. All rights reserved.</p>
-
-        </div>
-      </footer>
+      <Footer />
     </main>
 
 
@@ -152,6 +136,15 @@ function RedirectIfAuthed({ children }: { children: ReactNode }) {
   return authState === "authed" ? <Navigate to="/dashboard" replace /> : children;
 }
 
+function PublicLayout(){
+  return (
+    <>
+      <Navbar />
+      <Outlet />
+    </>
+  )
+}
+
 
 
 
@@ -164,16 +157,22 @@ export default function Dashboard() {
     <BrowserRouter>
     <AuthProvider>
       <div>
-        <Navbar />
+        
         <Routes>
+          <Route element={<PublicLayout />}>
           <Route path='/' element={
             <RedirectIfAuthed><AuthTelegram /></RedirectIfAuthed>
           } />
+          
+          <Route path='/about' element={<About />} />
+          </Route>
+
           <Route path='/dashboard' element={
             <ProtectedRoute><Home /></ProtectedRoute>
           } />
-          <Route path='/about' element={<About />} />
         </Routes>
+        
+       
       </div>
       </AuthProvider>
     </BrowserRouter>

@@ -6,7 +6,7 @@ export default function Faq() {
       <li >
         <details className="group">
           <summary className="flex items-center text-black gap-3 px-4 py-3 font-medium marker:content-none hover:cursor-pointer">
-            <ChevronRight className="transition group-open:rotate-90" />
+            <ChevronRight className=" w-5 h-5 shrink-0 transition group-open:rotate-90" />
             <span>How do I record my expenses and income?</span>
           </summary>
           <article className="p-4 bg-[#f1f5f9] text-black">
@@ -20,7 +20,7 @@ export default function Faq() {
       <li>
         <details className="group">
           <summary className="flex items-center text-black gap-3 px-4 py-3 font-medium marker:content-none hover:cursor-pointer">
-            <ChevronRight className="transition group-open:rotate-90" />
+            <ChevronRight className=" w-5 h-5 shrink-0 transition group-open:rotate-90" />
             <span>Why don't I see my recent Telegram input immediately on the website?</span>
           </summary>
           <article className="p-4 bg-[#f1f5f9] text-black">
@@ -32,7 +32,7 @@ export default function Faq() {
       <li>
         <details className="group">
           <summary className="flex items-center text-black gap-3 px-4 py-3 font-medium marker:content-none hover:cursor-pointer">
-            <ChevronRight className="transition group-open:rotate-90" />
+            <ChevronRight className="w-5 h-5 shrink-0 transition group-open:rotate-90" />
             <span>Is my financial data secure?</span>
           </summary>
           <article className="p-4 bg-[#f1f5f9] text-black">
@@ -44,7 +44,7 @@ export default function Faq() {
       <li>
         <details className="group">
           <summary className="flex items-center text-black gap-3 px-4 py-3 font-medium marker:content-none hover:cursor-pointer">
-            <ChevronRight className="transition group-open:rotate-90" />
+            <ChevronRight className=" w-5 h-5 shrink-0 transition group-open:rotate-90" />
             <span>Is MonTrack free to use?</span>
           </summary>
           <article className="p-4 bg-[#f1f5f9] text-black">
@@ -56,7 +56,7 @@ export default function Faq() {
       <li>
         <details className="group">
           <summary className="flex items-center text-black gap-3 px-4 py-3 font-medium marker:content-none hover:cursor-pointer">
-            <ChevronRight className="transition group-open:rotate-90" />
+            <ChevronRight className="w-5 h-5 shrink-0 transition group-open:rotate-90" />
             <span>Can I edit or delete a transaction once it's saved?</span>
           </summary>
           <article className="p-4 bg-[#f1f5f9] text-black">

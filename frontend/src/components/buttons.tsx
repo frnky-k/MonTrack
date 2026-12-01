@@ -1,6 +1,8 @@
 import { useState, useEffect, useContext } from "react";
 import { API_URL } from "../lib/api";
 import { AuthContext } from "../App";
+import { Loader } from "lucide-react";
+
 
 export default function Buttons() {
   const { userId } = useContext(AuthContext)
@@ -8,17 +10,28 @@ export default function Buttons() {
   const [Income, setIncome] = useState([]);
   const [Expense, setExpense] = useState([]);
   const [buttons, setButtons] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
 
 
 
   useEffect(() => {
     async function load_transactions() {
+    try{
+     setIsLoading(true)
       const res = await fetch(`${API_URL}/transactions?`, {
         method: 'GET',
         credentials: "include"
       })
       const data = await res.json()
       setTransactions(data)
+    }
+    catch(error){
+      console.error("Connection Error", error)
+      alert("Could not fetch Transactions Data")
+    }
+    finally{
+      setIsLoading(false)
+    }
     }
     load_transactions();
   }, [userId]);
@@ -83,12 +96,15 @@ export default function Buttons() {
                 </tr>
               </thead>
               <tbody className="text-xs text-[#6b6375] capitalize">
-                {Transactions.length == 0 ? (
+                {Transactions.length == 0 && isLoading? (
                   <tr>
-                    <td colSpan={5} className="text-[#6b6375] text-sm text-center p-4">No Transactions Found</td>
+                    <td colSpan={5} className="text-[#6b6375] text-sm p-4"><Loader className="animate-spin mx-auto"/></td>
                   </tr>
-                  
-                ):(Transactions.map((t: any) => (
+                           
+                ):Transactions.length == 0 ?(
+                  <td colSpan={5} className="text-[#6b6375] text-sm p-4">No Transactions Found</td>
+                ):
+                (Transactions.map((t: any) => (
                   <tr key={t.id} className="text-sm">
                     <td>{t.created_at.split("T", 1)}</td>
                     <td>{t.item}</td>
